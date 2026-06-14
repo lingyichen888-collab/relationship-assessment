@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>关系模式测评 · 看见你在感情里的惯性反应</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600&family=Noto+Sans+SC:wght@300;400;500&display=swap');
+
+  :root {
+    --cream: #FAF7F2;
+    --rose: #E8C4B8;
+    --rose-deep: #C9906C;
+    --sage: #B5C4B1;
+    --ink: #2C2420;
+    --ink-light: #6B5B53;
+    --ink-muted: #A89890;
+    --white: #FFFFFF;
+    --card-bg: #FFFCF9;
+    --selected-bg: #F5EAE4;
+    --selected-border: #C9906C;
+    --progress-bg: #EDE5DF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(160deg, #F0E8E0 0%, #E8D5C8 50%, #DEC9BC 100%);
+    padding: 60px 24px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(201,144,108,0.12);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(181,196,177,0.15);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(201,144,108,0.2);
+    color: var(--rose-deep);
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+    font-weight: 500;
+  }
+  .hero h1 {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(26px, 6vw, 38px);
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.4;
+    margin-bottom: 16px;
+    position: relative; z-index: 1;
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: var(--ink-light);
+    max-width: 300px;
+    margin: 0 auto 28px;
+    position: relative; z-index: 1;
+  }
+  .hero-meta {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    position: relative; z-index: 1;
+  }
+  .hero-meta span { display: flex; align-items: center; gap: 5px; }
+
+  /* ── PROGRESS ── */
+  .progress-wrap {
+    padding: 16px 24px 0;
+    max-width: 540px;
+    margin: 0 auto;
+  }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .progress-bar {
+    height: 4px;
+    background: var(--progress-bg);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--rose), var(--rose-deep));
+    border-radius: 2px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+
+  /* ── MAIN ── */
+  .main { max-width: 540px; margin: 0 auto; padding: 0 16px 60px; }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    text-align: center;
+    padding: 32px 0 8px;
+  }
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--rose-deep);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  /* ── QUESTION CARD ── */
+  .question-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 22px 20px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(201,144,108,0.12);
+    transition: box-shadow 0.2s;
+  }
+  .question-card:focus-within {
+    box-shadow: 0 4px 20px rgba(201,144,108,0.15);
+  }
+  .question-num {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--rose-deep);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .question-text {
+    font-size: 15px;
+    color: var(--ink);
+    line-height: 1.7;
+    margin-bottom: 16px;
+    font-weight: 400;
+  }
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1.5px solid transparent;
+    background: var(--cream);
+    cursor: pointer;
+    transition: all 0.18s;
+    font-size: 13px;
+    color: var(--ink-light);
+  }
+  .option-label:hover {
+    border-color: var(--rose);
+    background: #FDF3EE;
+  }
+  .option-label input[type=radio] { display: none; }
+  .option-label.selected {
+    border-color: var(--selected-border);
+    background: var(--selected-bg);
+    color: var(--ink);
+    font-weight: 500;
+  }
+  .option-dot {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    border: 1.5px solid var(--ink-muted);
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.18s;
+  }
+  .option-label.selected .option-dot {
+    border-color: var(--rose-deep);
+    background: var(--rose-deep);
+  }
+  .option-label.selected .option-dot::after {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: white;
+  }
+  .score-hint {
+    font-size: 10px;
+    color: var(--ink-muted);
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 28px 0 10px;
+    color: var(--ink-muted);
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  .divider::before, .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(201,144,108,0.2);
+  }
+
+  /* ── SUBMIT ── */
+  .submit-wrap { padding: 24px 0 0; text-align: center; }
+  .submit-btn {
+    background: linear-gradient(135deg, var(--rose-deep), #B87A58);
+    color: white;
+    border: none;
+    padding: 16px 48px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-family: 'Noto Sans SC', sans-serif;
+    font-weight: 500;
+    cursor: pointer;
+    letter-spacing: 1px;
+    box-shadow: 0 6px 20px rgba(201,144,108,0.35);
+    transition: all 0.2s;
+    width: 100%;
+    max-width: 320px;
+  }
+  .submit-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(201,144,108,0.45); }
+  .submit-btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+  .submit-hint { font-size: 12px; color: var(--ink-muted); margin-top: 10px; }
+
+  /* ── RESULT ── */
+  #result-page { display: none; }
+  .result-hero {
+    background: linear-gradient(160deg, #F0E8E0 0%, #E8D5C8 100%);
+    padding: 50px 24px 40px;
+    text-align: center;
+  }
+  .result-badge {
+    display: inline-block;
+    background: white;
+    color: var(--rose-deep);
+    font-size: 12px;
+    padding: 6px 18px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    font-weight: 500;
+    box-shadow: 0 2px 10px rgba(201,144,108,0.2);
+  }
+  .result-type {
+    font-family: 'Noto Serif SC', serif;
+    font-size: clamp(22px, 6vw, 32px);
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .result-emoji { font-size: 40px; margin-bottom: 12px; display: block; }
+  .result-tagline {
+    font-size: 14px;
+    color: var(--ink-light);
+    max-width: 280px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  .result-body { max-width: 540px; margin: 0 auto; padding: 24px 16px 60px; }
+
+  .result-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 22px 20px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(201,144,108,0.12);
+  }
+  .result-card-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--rose-deep);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+  .result-card-text {
+    font-size: 14px;
+    color: var(--ink);
+    line-height: 1.9;
+  }
+  .result-card-text strong {
+    color: var(--rose-deep);
+    font-weight: 500;
+  }
+
+  /* score bar */
+  .score-bars { margin-top: 8px; }
+  .score-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 12px;
+  }
+  .score-row-label { width: 80px; color: var(--ink-light); flex-shrink: 0; }
+  .score-row-bar { flex: 1; height: 6px; background: var(--progress-bg); border-radius: 3px; overflow: hidden; }
+  .score-row-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--rose), var(--rose-deep)); }
+  .score-row-num { width: 28px; text-align: right; color: var(--ink-muted); flex-shrink: 0; }
+
+  /* qr */
+  .qr-card {
+    background: linear-gradient(135deg, #F5EAE4, #EDD9CE);
+    border-radius: 16px;
+    padding: 28px 20px;
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .qr-title {
+    font-family: 'Noto Serif SC', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .qr-sub { font-size: 13px; color: var(--ink-light); margin-bottom: 20px; line-height: 1.7; }
+  .qr-placeholder {
+    width: 140px; height: 140px;
+    background: white;
+    border-radius: 12px;
+    margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    gap: 6px;
+    box-shadow: 0 4px 16px rgba(201,144,108,0.2);
+    border: 2px dashed rgba(201,144,108,0.4);
+    color: var(--ink-muted);
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .qr-placeholder:hover { border-color: var(--rose-deep); }
+  .qr-placeholder-icon { font-size: 32px; }
+  .qr-note { font-size: 12px; color: var(--ink-muted); }
+  .qr-note strong { color: var(--rose-deep); }
+
+  /* retake */
+  .retake-btn {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto;
+    padding: 14px;
+    border-radius: 50px;
+    border: 1.5px solid var(--rose);
+    background: transparent;
+    color: var(--rose-deep);
+    font-size: 14px;
+    font-family: 'Noto Sans SC', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .retake-btn:hover { background: var(--selected-bg); }
+
+  /* info collection */
+  .info-card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 22px 20px;
+    margin-bottom: 14px;
+    border: 1px solid rgba(201,144,108,0.12);
+  }
+  .info-label {
+    font-size: 13px;
+    color: var(--ink);
+    margin-bottom: 8px;
+    font-weight: 400;
+  }
+  .info-input {
+    width: 100%;
+    padding: 11px 14px;
+    border-radius: 10px;
+    border: 1.5px solid rgba(201,144,108,0.25);
+    background: var(--cream);
+    font-size: 14px;
+    font-family: 'Noto Sans SC', sans-serif;
+    color: var(--ink);
+    outline: none;
+    transition: border 0.2s;
+  }
+  .info-input:focus { border-color: var(--rose-deep); }
+  .info-optional { font-size: 11px; color: var(--ink-muted); margin-left: 6px; }
+
+  /* toast */
+  .toast {
+    position: fixed;
+    bottom: 30px; left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--ink);
+    color: white;
+    padding: 12px 22px;
+    border-radius: 50px;
+    font-size: 13px;
+    transition: transform 0.3s ease;
+    z-index: 999;
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     ASSESSMENT PAGE
+══════════════════════════════════════ -->
+<div id="assessment-page">
+
+  <div class="hero">
+    <div class="hero-badge">情感关系深度测评</div>
+    <h1>你的关系模式<br>是哪一种？</h1>
+    <p class="hero-sub">这不是给你贴标签，而是帮你看见<br>为什么你总在类似的关系里反复受伤</p>
+    <div class="hero-meta">
+      <span>📝 15道题</span>
+      <span>⏱ 约3分钟</span>
+      <span>🔒 结果保密</span>
+    </div>
+  </div>
+
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>答题进度</span>
+      <span id="progress-text">0 / 15</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+
+  <div class="main">
+
+    <!-- 评分说明 -->
+    <div style="background:rgba(201,144,108,0.08);border-radius:12px;padding:14px 16px;margin:20px 0;font-size:13px;color:var(--ink-light);line-height:1.8;">
+      请根据你的<strong style="color:var(--ink)">真实感受</strong>作答，没有对错之分。<br>
+      <span style="color:var(--ink-muted);font-size:12px;">① 完全不符合 ② 偶尔这样 ③ 有时这样 ④ 经常这样 ⑤ 非常符合</span>
+    </div>
+
+    <!-- 第一组：关系反应 -->
+    <div class="section-header">
+      <div class="section-eyebrow">第一部分</div>
+      <div class="section-title">你在关系里的惯性反应</div>
+    </div>
+
+    <div id="questions-wrap"></div>
+
+    <!-- 第二组：信息收集 -->
+    <div class="divider">领取你的专属分析</div>
+
+    <div class="info-card">
+      <div class="info-label">你希望我怎么称呼你？<span class="info-optional">选填</span></div>
+      <input class="info-input" id="user-name" type="text" placeholder="填昵称就好">
+    </div>
+
+    <div class="info-card">
+      <div class="info-label">你目前的感情状态</div>
+      <div class="options" style="margin-top:4px;">
+        <label class="option-label" onclick="selectStatus(this,'single')">
+          <input type="radio" name="status"><div class="option-dot"></div>单身，想了解自己的模式
+        </label>
+        <label class="option-label" onclick="selectStatus(this,'dating')">
+          <input type="radio" name="status"><div class="option-dot"></div>恋爱中，关系有些困扰
+        </label>
+        <label class="option-label" onclick="selectStatus(this,'married')">
+          <input type="radio" name="status"><div class="option-dot"></div>已婚，想改善相处方式
+        </label>
+        <label class="option-label" onclick="selectStatus(this,'breakup')">
+          <input type="radio" name="status"><div class="option-dot"></div>刚结束一段关系，想梳理自己
+        </label>
+      </div>
+    </div>
+
+    <div class="info-card">
+      <div class="info-label">你的微信号<span class="info-optional">选填 · 填写后我发你完整报告</span></div>
+      <input class="info-input" id="user-wechat" type="text" placeholder="填写后我会在当天联系你">
+    </div>
+
+    <div class="submit-wrap">
+      <button class="submit-btn" id="submit-btn" onclick="submitAssessment()" disabled>
+        查看我的关系模式
+      </button>
+      <p class="submit-hint" id="submit-hint">还有 <span id="remaining">15</span> 道题未完成</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     RESULT PAGE
+══════════════════════════════════════ -->
+<div id="result-page">
+
+  <div class="result-hero">
+    <div class="result-badge">你的关系模式</div>
+    <span class="result-emoji" id="result-emoji">🌊</span>
+    <div class="result-type" id="result-type">焦虑确认型</div>
+    <p class="result-tagline" id="result-tagline">你不是太敏感，你只是把安全感放在了别人手里</p>
+  </div>
+
+  <div class="result-body">
+
+    <!-- 分数图谱 -->
+    <div class="result-card">
+      <div class="result-card-label">你的关系维度图谱</div>
+      <div class="score-bars" id="score-bars"></div>
+    </div>
+
+    <!-- 核心模式 -->
+    <div class="result-card">
+      <div class="result-card-label">你的核心模式</div>
+      <div class="result-card-text" id="result-pattern"></div>
+    </div>
+
+    <!-- 底层原因 -->
+    <div class="result-card">
+      <div class="result-card-label">这背后的本质</div>
+      <div class="result-card-text" id="result-essence"></div>
+    </div>
+
+    <!-- 你最需要的 -->
+    <div class="result-card">
+      <div class="result-card-label">你现在最需要的</div>
+      <div class="result-card-text" id="result-need"></div>
+    </div>
+
+    <!-- 引导转化 -->
+    <div class="qr-card">
+      <div class="qr-title">领取你的完整调整方案</div>
+      <p class="qr-sub">我会根据你的具体答题情况<br>发给你一份<strong style="color:var(--rose-deep)">个性化的关系模式调整建议</strong></p>
+      <div class="qr-placeholder" onclick="showToast('请将此页面截图，扫描你的微信二维码联系我')">
+        <span class="qr-placeholder-icon">📱</span>
+        <span>点此放置你的微信二维码</span>
+        <span style="font-size:10px;color:var(--ink-muted)">(上传后替换此处)</span>
+      </div>
+      <p class="qr-note">备注 <strong>【测评结果】</strong> 我当天回复 🌿</p>
+    </div>
+
+    <button class="retake-btn" onclick="retake()">重新测评</button>
+
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── 题目数据 ──
+const questions = [
+  { id:1,  text:"对方回复变慢时，我会忍不住反复查看聊天记录",        dims:['anxiety'] },
+  { id:2,  text:"我很难直接表达不满，通常会先忍着",                  dims:['please'] },
+  { id:3,  text:"喜欢一个人后，我容易把对方的需求放在自己前面",        dims:['please'] },
+  { id:4,  text:"一旦关系变亲近，我反而会想要保持距离",              dims:['avoidant'] },
+  { id:5,  text:"我经常通过对方的态度来判断自己值不值得被爱",          dims:['anxiety'] },
+  { id:6,  text:"为了不让对方不高兴，我会压抑自己真实的想法",          dims:['please'] },
+  { id:7,  text:"对方一条消息的语气变化，都能影响我一整天的情绪",       dims:['anxiety'] },
+  { id:8,  text:"在关系里，我害怕暴露自己脆弱的一面",                dims:['avoidant','high'] },
+  { id:9,  text:"我知道自己在关系里不舒服，但很难主动提出来",          dims:['please'] },
+  { id:10, text:"我习惯替对方找理由，很少把问题归结在对方身上",         dims:['please'] },
+  { id:11, text:"当关系出现问题时，我第一反应是觉得是自己不够好",       dims:['anxiety','high'] },
+  { id:12, text:"我能清楚表达自己的需求，也尊重对方的边界",            dims:['stable'] },
+  { id:13, text:"我可以在关系里投入，同时也保持自己独立的生活重心",     dims:['stable'] },
+  { id:14, text:"遇到冲突时，我能在情绪稳定后主动沟通，而不是冷战或爆发", dims:['stable'] },
+  { id:15, text:"我对自己在关系里的价值是清楚的，不需要靠对方的态度来确认", dims:['stable'] },
+];
+
+const optionLabels = ['完全不符合','偶尔这样','有时这样','经常这样','非常符合'];
+
+// ── 状态 ──
+const answers = {};
+let userStatus = '';
+
+// ── 渲染题目 ──
+function renderQuestions() {
+  const wrap = document.getElementById('questions-wrap');
+  wrap.innerHTML = questions.map(q => `
+    <div class="question-card" id="qcard-${q.id}">
+      <div class="question-num">Q${String(q.id).padStart(2,'0')}</div>
+      <div class="question-text">${q.text}</div>
+      <div class="options">
+        ${optionLabels.map((label,i) => `
+          <label class="option-label" onclick="selectAnswer(${q.id},${i+1},this)">
+            <input type="radio" name="q${q.id}" value="${i+1}">
+            <div class="option-dot"></div>
+            <span>${label}</span>
+            <span class="score-hint" style="margin-left:auto;color:var(--ink-muted);font-size:11px">${i+1}分</span>
+          </label>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── 选答案 ──
+function selectAnswer(qid, score, el) {
+  answers[qid] = score;
+  // 更新样式
+  el.closest('.options').querySelectorAll('.option-label').forEach(l => l.classList.remove('selected'));
+  el.classList.add('selected');
+  updateProgress();
+}
+
+function selectStatus(el, val) {
+  userStatus = val;
+  el.closest('.options').querySelectorAll('.option-label').forEach(l => l.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ── 进度 ──
+function updateProgress() {
+  const done = Object.keys(answers).length;
+  const total = questions.length;
+  const pct = (done / total) * 100;
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-text').textContent = `${done} / ${total}`;
+  const remaining = total - done;
+  const btn = document.getElementById('submit-btn');
+  const hint = document.getElementById('submit-hint');
+  if (done === total) {
+    btn.disabled = false;
+    hint.textContent = '✓ 所有题目已完成，点击查看结果';
+    hint.style.color = 'var(--rose-deep)';
+  } else {
+    btn.disabled = true;
+    document.getElementById('remaining').textContent = remaining;
+    hint.innerHTML = `还有 <span id="remaining">${remaining}</span> 道题未完成`;
+    hint.style.color = 'var(--ink-muted)';
+  }
+}
+
+// ── 计算结果 ──
+function calcScores() {
+  const dims = { anxiety:0, please:0, avoidant:0, high:0, stable:0 };
+  const counts = { anxiety:0, please:0, avoidant:0, high:0, stable:0 };
+  questions.forEach(q => {
+    const score = answers[q.id] || 0;
+    q.dims.forEach(d => { dims[d] += score; counts[d]++; });
+  });
+  // 归一化到百分比
+  const norm = {};
+  Object.keys(dims).forEach(d => {
+    norm[d] = counts[d] ? Math.round((dims[d] / (counts[d] * 5)) * 100) : 0;
+  });
+  return { raw: dims, norm, counts };
+}
+
+function getType(norm) {
+  // 稳定型优先判断
+  if (norm.stable >= 75) return 'stable';
+  // 找最高维度
+  const candidates = ['anxiety','please','avoidant','high'];
+  let maxDim = candidates[0], maxVal = norm[candidates[0]];
+  candidates.forEach(d => { if (norm[d] > maxVal) { maxVal = norm[d]; maxDim = d; } });
+  return maxDim;
+}
+
+// ── 结果内容 ──
+const resultData = {
+  anxiety: {
+    emoji: '🌊',
+    type: '焦虑确认型',
+    tagline: '你不是太敏感，你只是把安全感放在了别人手里',
+    pattern: '你倾向于通过对方的回应来确认自己的价值。对方回复慢一点、语气冷一点，你的内心就会产生强烈的不安。<br><br>这不是你意志力不够，而是你在关系里建立了一个<strong>「对方的态度 = 我的价值」</strong>的等式。',
+    essence: '你对「自己值得被爱」这件事，还没有建立稳定的内在信念。所以需要不断从外部寻求确认。<br><br>这背后往往有更深的根源——可能在成长过程中，爱是有条件的、需要争取的。',
+    need: '你现在最需要的，不是找到一个「足够稳定」的人，而是重建对自己的稳定感。<br><br><strong>第一步：</strong>当焦虑升起时，不要立刻行动，先问自己「这个感受是真实情况，还是我的解读？」',
+  },
+  please: {
+    emoji: '🌿',
+    type: '讨好压抑型',
+    tagline: '你爱得很用力，但用力的方向一直是对方，不是自己',
+    pattern: '你习惯压抑自己的需求来换取关系的稳定。害怕冲突，害怕对方不高兴，所以选择忍着、让着、配合着。<br><br>久而久之，你在关系里<strong>越来越不像自己</strong>，却不知道问题出在哪里。',
+    essence: '你潜意识里有一个信念：「只有我足够好、足够体贴，对方才不会离开。」<br><br>这个信念让你把「维持关系」放在「真实表达自己」前面，形成了讨好的惯性。',
+    need: '你现在需要的，不是更懂事，而是学会说出真实的自己。<br><br><strong>第一步：</strong>练习在小事上表达真实感受，比如「我今天不太想去，我们可以改期吗？」',
+  },
+  avoidant: {
+    emoji: '🔒',
+    type: '回避防御型',
+    tagline: '你不是不想亲密，你只是太怕受伤了',
+    pattern: '你发现当关系越来越亲近时，你反而想要拉开距离。越是在乎的人，越容易用冷漠或疏远来保护自己。<br><br>这不是你冷漠，而是你用<strong>「保持距离」</strong>来防止被伤害。',
+    essence: '你对亲密关系有防御机制，可能是过去的某段关系让你学到了「靠近是危险的」。<br><br>所以当关系变得真实、变得重要，你的本能反应是逃离。',
+    need: '你需要的不是找一个「不会伤害你的人」，而是重新建立对亲密的安全感。<br><br><strong>第一步：</strong>试着让自己在关系里做一件小的「暴露脆弱」的事，比如说出「我有点在乎你说的那句话」。',
+  },
+  high: {
+    emoji: '⚡',
+    type: '高自我要求型',
+    tagline: '你表面很独立，但内心其实一直在和自己较劲',
+    pattern: '你不允许自己软弱，习惯独立解决问题，难以开口求助。<br><br>在关系里，你对自己的要求很高，当事情不顺利时，你第一反应往往是「是不是我哪里没做好」。',
+    essence: '你把「不需要别人」当成了一种自我保护的铠甲。<br><br>这背后可能是：你曾经在需要帮助的时候，没有得到回应。所以学会了依靠自己，但同时也关上了被支持的门。',
+    need: '你需要允许自己有需求，允许自己被看见和被帮助。<br><br><strong>第一步：</strong>这周找一件你一个人扛着的事，试着跟信任的人说「我最近有点难」。',
+  },
+  stable: {
+    emoji: '🌱',
+    type: '稳定成长型',
+    tagline: '你已经具备了健康关系的基础，还有更高的层次等待你',
+    pattern: '你能表达自己的需求，有边界感，情绪相对稳定，也能在关系里真实投入。<br><br>这是很多人努力很久才能做到的事，而你已经具备了这个基础。',
+    essence: '你的稳定来自于你对自己有基本的信任——你知道自己值得被爱，也不需要靠对方的态度来确认这一点。<br><br>这种内在稳定是健康关系最重要的基础。',
+    need: '你现在适合的方向，是提升你的<strong>关系筛选力</strong>：<br><br>辨识哪些人值得你深度投入，如何吸引同频的、有成长意愿的伴侣进入你的生命。',
+  },
+};
+
+const dimLabels = {
+  anxiety: '焦虑确认', please: '讨好压抑',
+  avoidant: '回避防御', high: '高自我要求', stable: '稳定成长'
+};
+
+// ── 提交 ──
+function submitAssessment() {
+  const { norm } = calcScores();
+  const type = getType(norm);
+  const data = resultData[type];
+  const name = document.getElementById('user-name').value.trim();
+
+  // 填入结果
+  document.getElementById('result-emoji').textContent = data.emoji;
+  document.getElementById('result-type').textContent = (name ? name + '，你是 ' : '') + data.type;
+  document.getElementById('result-tagline').textContent = data.tagline;
+  document.getElementById('result-pattern').innerHTML = data.pattern;
+  document.getElementById('result-essence').innerHTML = data.essence;
+  document.getElementById('result-need').innerHTML = data.need;
+
+  // 分数图谱
+  const barsHtml = Object.keys(norm).map(d => `
+    <div class="score-row">
+      <span class="score-row-label">${dimLabels[d]}</span>
+      <div class="score-row-bar">
+        <div class="score-row-fill" style="width:${norm[d]}%"></div>
+      </div>
+      <span class="score-row-num">${norm[d]}%</span>
+    </div>
+  `).join('');
+  document.getElementById('score-bars').innerHTML = barsHtml;
+
+  // 切换页面
+  document.getElementById('assessment-page').style.display = 'none';
+  document.getElementById('result-page').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── 重测 ──
+function retake() {
+  Object.keys(answers).forEach(k => delete answers[k]);
+  userStatus = '';
+  document.getElementById('assessment-page').style.display = 'block';
+  document.getElementById('result-page').style.display = 'none';
+  // 重置选项样式
+  document.querySelectorAll('.option-label').forEach(l => l.classList.remove('selected'));
+  document.getElementById('user-name').value = '';
+  document.getElementById('user-wechat').value = '';
+  updateProgress();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── Toast ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── 初始化 ──
+renderQuestions();
+updateProgress();
+</script>
+</body>
+</html>
